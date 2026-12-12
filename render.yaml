@@ -1,0 +1,26 @@
+# Blueprint de Render: API (Node.js) + sitio (estático) de la Tienda Solidaria.
+# Uso: suba la carpeta tienda-solidaria como raíz de un repositorio y en Render elija New → Blueprint.
+services:
+  - type: web
+    name: tienda-solidaria-api
+    runtime: node
+    rootDir: api
+    plan: free
+    buildCommand: echo "Sin dependencias que instalar"
+    startCommand: node server.js
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: HOST
+        value: 0.0.0.0
+      # Origen exacto del sitio publicado (sin ruta final). Déjela vacía durante la clase.
+      - key: TIENDA_CORS
+        sync: false
+
+  - type: web
+    name: tienda-solidaria-sitio
+    runtime: static
+    rootDir: sitio-solucion
+    buildCommand: 'echo "Sitio estatico, no hay que construir nada"'
+    staticPublishPath: ./

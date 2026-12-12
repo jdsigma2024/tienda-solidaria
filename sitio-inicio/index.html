@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manos que Tejen · Tienda solidaria</title>
+  <meta name="description" content="Tienda solidaria con productos hechos por adultos mayores y personas con discapacidad en Colombia.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/landing.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <a class="marca" href="index.html"><span aria-hidden="true">🧶</span> Manos que Tejen</a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#impacto">Impacto</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#destacados">Destacados</a></li>
+        <li><a href="tienda.html">Tienda</a></li>
+      </ul>
+    </nav>
+    <!-- NIVEL 2 · HTML: agregue aquí la barra de accesibilidad (Paso 5 de la guía) -->
+    <a class="enlace-carrito" href="tienda.html#carrito">🛒 <span class="sr">Carrito:</span> <span id="contador-carrito">0</span></a>
+  </header>
+
+  <main id="contenido">
+    <!-- ======================== HERO ======================== -->
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="antetitulo">Tienda solidaria · Colombia</p>
+        <h1>Compras que tejen oportunidades</h1>
+        <p>Cada producto lo hacen a mano adultos mayores y personas con discapacidad en talleres productivos de seis ciudades del país. Usted recibe algo único; ellos, un ingreso digno.</p>
+        <div class="acciones">
+          <a class="boton boton-principal" href="tienda.html">Ir a la tienda</a>
+          <a class="boton boton-secundario" href="#impacto">Conocer el impacto</a>
+        </div>
+      </div>
+      <div class="hero-arte" aria-hidden="true">
+        <span>🧶</span><span>📚</span><span>🐾</span><span>☕</span>
+      </div>
+    </section>
+
+    <!-- ======================== IMPACTO (datos de la API) ======================== -->
+    <section id="impacto" class="seccion">
+      <h2>Nuestro impacto</h2>
+      <p class="intro">Cifras que llegan en vivo desde la API de la tienda.</p>
+      <ul class="cifras">
+        <li><strong data-dato="artesanos">0</strong> artesanos y artesanas</li>
+        <li><strong data-dato="talleres">0</strong> talleres productivos</li>
+        <li><strong data-dato="ciudades">0</strong> ciudades</li>
+        <li><strong data-dato="productos_vendidos">0</strong> productos vendidos</li>
+      </ul>
+      <p id="impacto-estado" class="nota" role="status"></p>
+    </section>
+
+    <!-- ======================== CÓMO FUNCIONA ======================== -->
+    <section id="como-funciona" class="seccion seccion-alterna">
+      <h2>¿Cómo funciona su compra?</h2>
+      <ol class="pasos">
+        <li><span class="numero">1</span><h3>Elige</h3><p>Explora artesanías, libros, accesorios para mascotas y productos de despensa.</p></li>
+        <li><span class="numero">2</span><h3>Compra</h3><p>Confirma el pedido con su nombre, correo y ciudad. Recibe un código de seguimiento.</p></li>
+        <li><span class="numero">3</span><h3>Apoya</h3><p>El <strong id="porcentaje">70</strong> % de cada venta llega directamente al taller que hizo el producto.</p></li>
+      </ol>
+    </section>
+
+    <!-- ======================== DESTACADOS (datos de la API) ======================== -->
+    <section id="destacados" class="seccion">
+      <h2>Productos destacados</h2>
+      <p id="destacados-estado" class="nota" role="status">Cargando productos…</p>
+      <div id="lista-destacados" class="destacados"></div>
+      <p class="centro"><a class="boton boton-principal" href="tienda.html">Ver todo el catálogo</a></p>
+    </section>
+
+    <!-- ======================== A QUIÉN APOYA ======================== -->
+    <section class="seccion seccion-alterna">
+      <h2>¿A quién apoya?</h2>
+      <div class="poblaciones">
+        <article><span aria-hidden="true">👵🏽</span><h3>Adultos mayores</h3><p>Abuelas y abuelos que convierten saberes tradicionales como el tejido y el bordado en un ingreso.</p></article>
+        <article><span aria-hidden="true">🦯</span><h3>Discapacidad visual</h3><p>Talleres que producen libros en braille, audiolibros y artesanías en fique.</p></article>
+        <article><span aria-hidden="true">🤝</span><h3>Discapacidad cognitiva y física</h3><p>Emprendimientos de inclusión productiva, en línea con la Ley Estatutaria 1618 de 2013.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Manos que Tejen</strong> es una fundación ficticia creada para la clase de Ingeniería Web I · UNIMINUTO.</p>
+    <p>Fuente de datos: <span id="fuente"></span></p>
+  </footer>
+
+  <template id="tpl-destacado">
+    <a class="destacado" href="tienda.html">
+      <span class="icono" aria-hidden="true"></span>
+      <h3 class="nombre"></h3>
+      <p class="taller"></p>
+      <p class="precio"></p>
+    </a>
+  </template>
+</body>
+</html>

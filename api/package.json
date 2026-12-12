@@ -1,0 +1,9 @@
+{
+  "name": "tienda-solidaria-api",
+  "version": "1.0.0",
+  "description": "API de ejemplo (tienda solidaria ficticia) - Ingeniería Web I - UNIMINUTO",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" },
+  "private": true
+}

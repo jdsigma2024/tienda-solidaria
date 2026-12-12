@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda · Manos que Tejen</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/tienda.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="encabezado">
+    <a class="marca" href="index.html"><span aria-hidden="true">🧶</span> Manos que Tejen</a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="tienda.html" aria-current="page">Tienda</a></li>
+      </ul>
+    </nav>
+    <!-- NIVEL 2 · HTML: agregue aquí la barra de accesibilidad (Paso 5 de la guía) -->
+    <a class="enlace-carrito" href="#carrito">🛒 <span class="sr">Carrito:</span> <span id="contador-carrito">0</span></a>
+  </header>
+
+  <main class="tienda">
+    <section class="catalogo-zona" aria-labelledby="titulo-catalogo">
+      <h1 id="titulo-catalogo">Catálogo solidario</h1>
+
+      <div class="filtros">
+        <div id="categorias" class="categorias" role="group" aria-label="Categorías"></div>
+        <label>Buscar
+          <input id="buscar" type="search" placeholder="café, braille, perro…">
+        </label>
+        <label>Ordenar por
+          <select id="orden">
+            <option value="relevancia">Relevancia</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="resultados"><output id="total-resultados">0</output> productos</p>
+      <p id="estado" class="estado" role="status">Cargando productos…</p>
+      <div id="catalogo" class="catalogo"></div>
+    </section>
+
+    <aside id="carrito" class="carrito" aria-labelledby="titulo-carrito">
+      <h2 id="titulo-carrito">Su carrito</h2>
+      <ul id="lista-carrito" class="lista-carrito"></ul>
+      <p id="carrito-vacio" class="nota">Todavía no ha agregado productos.</p>
+      <p class="total">Total: <strong id="total-carrito">$ 0</strong></p>
+      <button id="btn-pagar" class="boton boton-principal ancho" type="button" disabled>Finalizar compra</button>
+    </aside>
+  </main>
+
+  <!-- Aviso flotante (lo lee el lector de pantalla) -->
+  <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+  <!-- Plantilla de un producto: JavaScript la clona por cada producto -->
+  <template id="tpl-producto">
+    <article class="producto">
+      <span class="icono" aria-hidden="true"></span>
+      <span class="etiqueta"></span>
+      <h2 class="nombre"></h2>
+      <p class="descripcion"></p>
+      <!-- NIVEL 2 · HTML: agregue aquí taller, población, precio, existencias y botón (Paso 6 de la guía) -->
+    </article>
+  </template>
+
+  <!-- Ventana de pago -->
+  <dialog id="dialogo-pago" aria-labelledby="titulo-pago">
+    <form id="form-pago" novalidate>
+      <h2 id="titulo-pago">Datos de entrega</h2>
+      <label>Nombre completo
+        <input name="nombre" required minlength="3" maxlength="80" autocomplete="name">
+        <span class="error" data-error="nombre"></span>
+      </label>
+      <label>Correo electrónico
+        <input name="correo" type="email" required maxlength="120" autocomplete="email">
+        <span class="error" data-error="correo"></span>
+      </label>
+      <label>Ciudad
+        <input name="ciudad" required minlength="3" maxlength="60" list="ciudades">
+        <span class="error" data-error="ciudad"></span>
+      </label>
+      <datalist id="ciudades">
+        <option value="Bogotá"><option value="Medellín"><option value="Cali"><option value="Barranquilla">
+        <option value="Bucaramanga"><option value="Tunja"><option value="Pereira"><option value="Pasto">
+      </datalist>
+      <p class="total">Total a pagar: <strong id="total-pago">$ 0</strong></p>
+      <p id="mensaje-pago" class="mensaje" role="alert"></p>
+      <div class="acciones">
+        <button id="btn-cancelar" class="boton boton-secundario" type="button">Cancelar</button>
+        <button id="btn-confirmar" class="boton boton-principal" type="submit">Confirmar compra</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="pie">
+    <p>Fundación ficticia creada para la clase de Ingeniería Web I · UNIMINUTO. Fuente de datos: <span id="fuente"></span></p>
+  </footer>
+</body>
+</html>
